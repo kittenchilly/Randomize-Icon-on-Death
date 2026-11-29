@@ -1,3 +1,8 @@
+# v1.5.0
+- Updated to 2.2091 and Geode v6.1.0
+- Refactored the mod to be more efficient
+  - Please make a GitHub issue or DM me on Discord if something breaks because of this!
+
 # v1.4.6
 - Fixed crash related to Globed
 
