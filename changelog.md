@@ -1,3 +1,6 @@
+# v1.5.1
+- Fix wave trail not clearing properly when restarting the level
+
 # v1.5.0
 - Updated to 2.2091 and Geode v6.1.0
 - Refactored the mod to be more efficient

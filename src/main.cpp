@@ -89,6 +89,8 @@ class $modify(PlayLayer) {
         m_player1->createSpider(gameManager->getPlayerSpider());
         m_player2->createSpider(gameManager->getPlayerSpider());
 
+        m_player1->resetStreak();
+        m_player2->resetStreak();
         m_player1->setupStreak();
         m_player2->setupStreak();
 
