@@ -1,3 +1,10 @@
+# v1.6.0
+- Added 4 new mod settings
+  - Only on Death: Enable to only randomize when you die. Change if you don't like the default behavior where it also randomizes when you restart a level or start a new level.
+  - Enable in Practice: Change whether you want to randomize while in practice mode or not.
+  - Enable in Classic: Change whether you want to randomize while in classic levels or not.
+  - Enable in Platformer: Change whether you want to randomize while in platformer levels or not.
+
 # v1.5.1
 - Fix wave trail not clearing properly when restarting the level
 

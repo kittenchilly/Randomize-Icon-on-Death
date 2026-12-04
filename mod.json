@@ -8,7 +8,7 @@
 	},
     "id": "kittenchilly.randomize_icon_on_death",
     "name": "Randomize Icon on Death",
-    "version": "v1.5.1",
+    "version": "v1.6.0",
     "developer": "kittenchilly",
     "description": "Randomizes your icon everytime you die",
     "links": {
@@ -27,6 +27,30 @@
         "offline"
     ],
     "settings": {
+        "only-on-death": {
+            "type": "bool",
+            "name": "Only on Death",
+            "description": "Enable to only randomize your icon when you die. When disabled, it also randomizes when you restart a level or start a new level.",
+            "default": false
+        },
+        "practice-enable": {
+            "type": "bool",
+            "name": "Enable in Practice",
+            "description": "Enables randomization while in Practice mode. Note that you have to have it enabled in Classic or Platformer too.",
+            "default": true
+        },
+        "classic-enable": {
+            "type": "bool",
+            "name": "Enable in Classic",
+            "description": "Enables randomization while in Classic levels.",
+            "default": true
+        },
+        "platformer-enable": {
+            "type": "bool",
+            "name": "Enable in Platformer",
+            "description": "Enables randomization while in Platformer levels.",
+            "default": true
+        },
         "icons": {
             "type": "title",
             "name": "Icons"

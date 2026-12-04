@@ -50,7 +50,17 @@ class $modify(PlayLayer) {
     void resetLevel() {
         auto gameManager = GameManager::sharedState();
         auto gameStatsManager = GameStatsManager::sharedState();
-        auto effectManager = PlayLayer::m_levelSettings->m_effectManager;
+        auto effectManager = m_levelSettings->m_effectManager;
+
+        if (Mod::get()->getSettingValue<bool>("only-on-death") && !m_player1->m_isDead)
+            return PlayLayer::resetLevel();
+
+        if (!Mod::get()->getSettingValue<bool>("practice-enable") && m_isPracticeMode)
+            return PlayLayer::resetLevel();
+
+        if ((!Mod::get()->getSettingValue<bool>("classic-enable") && !m_isPlatformer) ||
+            (!Mod::get()->getSettingValue<bool>("platformer-enable") && m_isPlatformer))
+            return PlayLayer::resetLevel();
 
         IconRandomizer::init();
 
@@ -106,6 +116,9 @@ class $modify(PlayLayer) {
         m_player1->updateGlowColor();
         m_player2->updateGlowColor();
 
+        if (m_endPortal)
+            m_endPortal->updateColors(m_player1->m_playerColor1);
+
         if (effectManager)
         {
             cocos2d::CCObject* obj;
@@ -120,38 +133,17 @@ class $modify(PlayLayer) {
 
                     if (action)
                     {
-                        if (action->m_playerColor == 1)
-                        {
+                        if (action->m_playerColor == 1 || action == effectManager->getColorAction(1005))
                             action->m_fromColor = m_player1->m_playerColor1;
-                        }
-                        else if (action->m_playerColor == 2)
-                        {
-                            action->m_fromColor = m_player1->m_playerColor2;
-                        }
-                        
-                        // of course the specific player color actions don't actually use player color
-                        if (action == effectManager->getColorAction(1005))
-                        {
-                            action->m_duration = 0;
-                            action->m_fromColor = m_player1->m_playerColor1;
-                            action->m_blending = true;
-                        }
 
-                        if (action == effectManager->getColorAction(1006))
-                        {
-                            action->m_duration = 0;
+                        if (action->m_playerColor == 2 || action == effectManager->getColorAction(1006))
                             action->m_fromColor = m_player1->m_playerColor2;
-                            action->m_blending = true;
-                        }
                     }
                 }
             }
         }
 
-        if (GJBaseGameLayer::m_endPortal)
-             GJBaseGameLayer::m_endPortal->updateColors(m_player1->m_playerColor1);
-         if (GJBaseGameLayer::m_glitterParticles)
-             GJBaseGameLayer::m_glitterParticles->setStartColor({ m_player1->m_playerColor1.r / 255.f, m_player1->m_playerColor1.g / 255.f, m_player1->m_playerColor1.b / 255.f, 1.f });
+        m_glitterParticles->setStartColor({ m_player1->m_playerColor1.r / 255.f, m_player1->m_playerColor1.g / 255.f, m_player1->m_playerColor1.b / 255.f, 1.f });
         m_progressFill->setColor(m_player1->m_playerColor1);
 
         PlayLayer::resetLevel();
