@@ -8,14 +8,14 @@
 	},
     "id": "kittenchilly.randomize_icon_on_death",
     "name": "Randomize Icon on Death",
-    "version": "v1.6.0",
+    "version": "v1.6.1",
     "developer": "kittenchilly",
     "description": "Randomizes your icon everytime you die",
     "links": {
         "source": "https://github.com/kittenchilly/Randomize-Icon-on-Death"
     },
     "dependencies": {
-        "hiimjustin000.icon_randomizer_api": ">=v3.0.1",
+        "hiimjustin000.icon_randomizer_api": ">=v3.0.2",
         "dankmeme.globed2": {
             "version": ">=2.3.1",
             "required": false

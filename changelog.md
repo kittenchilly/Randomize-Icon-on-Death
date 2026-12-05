@@ -1,3 +1,6 @@
+# v1.6.1
+- Fix player trail sometimes not matching player color
+
 # v1.6.0
 - Added 4 new mod settings
   - Only on Death: Enable to only randomize when you die. Change if you don't like the default behavior where it also randomizes when you restart a level or start a new level.
